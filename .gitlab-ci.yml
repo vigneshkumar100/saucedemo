@@ -1,0 +1,17 @@
+image: maven:3.9.9-eclipse-temurin-17
+
+stages: [test]
+
+ui-tests:
+  stage: test
+  image: maven:3.9.9-eclipse-temurin-17
+  script:
+    - apt-get update && apt-get install -y chromium chromium-driver
+    - mvn clean test -Dheadless=true
+  artifacts:
+    when: always
+    paths:
+      - target/surefire-reports/
+      - target/allure-results/
+    reports:
+      junit: target/surefire-reports/TEST-*.xml

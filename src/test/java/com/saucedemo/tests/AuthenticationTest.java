@@ -12,22 +12,24 @@ import io.qameta.allure.Feature;
 public class AuthenticationTest extends BaseTest {
     private static final String PASSWORD = System.getProperty("password", "secret_sauce");
 
-    @Test(description = "Valid user can sign in and view inventory")
-    @Description("Verifies the primary authentication journey")
+    @Test(priority = 1,description = "Valid user can sign in and view inventory")
     public void validLogin() {
-        new LoginPage(driver).loginAs(System.getProperty("username", "standard_user"), PASSWORD);
+         LoginPage login = new LoginPage(driver);
+         login.loginAs("standard_user", PASSWORD);
         Assert.assertTrue(new InventoryPage(driver).isLoaded(), "Inventory should be displayed after successful login");
     }
 
-    @Test(description = "Locked-out user is denied access")
+    @Test(priority =2,description = "Locked-out user is denied access")
     public void lockedOutUserCannotLogin() {
-        LoginPage login = new LoginPage(driver).loginAs("locked_out_user", PASSWORD);
+        LoginPage login = new LoginPage(driver);
+        login.loginAs("locked_out_user", PASSWORD);
         Assert.assertTrue(login.errorMessage().contains("locked out"), "A clear locked-out error should be displayed");
     }
 
-    @Test(description = "Invalid credentials are rejected")
+    @Test(priority =3, description = "Invalid credentials are rejected")
     public void invalidCredentialsAreRejected() {
-        LoginPage login = new LoginPage(driver).loginAs("invalid_user", "wrong_password");
+        LoginPage login = new LoginPage(driver);
+        login.loginAs("invalid_user", "wrong_password");
         Assert.assertTrue(login.errorMessage().contains("do not match"), "An authentication error should be displayed");
     }
 }

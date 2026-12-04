@@ -8,16 +8,19 @@ import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
 
 @Feature("Cart and checkout")
-public class CartAndCheckoutTest extends BaseTest {
+public class CartAndCheckoutTest extends BaseTest
+{
     private static final String PASSWORD = System.getProperty("password", "secret_sauce");
-    private InventoryPage login() {
+    private InventoryPage login()
+    {
         new LoginPage(driver).loginAs(System.getProperty("username", "standard_user"), PASSWORD);
         return new InventoryPage(driver);
     }
 
     @Test(description = "Product can be added and removed from cart")
     @Description("Checks cart badge and product membership through add/remove operations")
-    public void addAndRemoveProduct() {
+    public void addAndRemoveProduct()
+    {
         InventoryPage inventory = login();
         inventory.addProduct("Sauce Labs Backpack");
         Assert.assertEquals(inventory.cartCount(), "1");
@@ -30,7 +33,8 @@ public class CartAndCheckoutTest extends BaseTest {
     }
 
     @Test(description = "Products sort by price ascending")
-    public void sortByPriceAscending() {
+    public void sortByPriceAscending()
+    {
         InventoryPage inventory = login();
         inventory.sortPriceLowToHigh();
         double first = inventory.firstProductPrice();
@@ -38,7 +42,8 @@ public class CartAndCheckoutTest extends BaseTest {
     }
 
     @Test(description = "Checkout requires mandatory customer information")
-    public void checkoutRequiresFirstName() {
+    public void checkoutRequiresFirstName()
+    {
         InventoryPage inventory = login();
         inventory.addProduct("Sauce Labs Backpack");
         inventory.openCart();
@@ -48,7 +53,8 @@ public class CartAndCheckoutTest extends BaseTest {
     }
 
     @Test(description = "Customer can complete checkout and total is calculated")
-    public void completeCheckout() {
+    public void completeCheckout()
+    {
         InventoryPage inventory = login();
         inventory.addProduct("Sauce Labs Backpack");
         inventory.openCart();

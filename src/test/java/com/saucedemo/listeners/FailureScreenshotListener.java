@@ -11,7 +11,8 @@ import java.io.ByteArrayInputStream;
 
 public class FailureScreenshotListener implements ITestListener {
     @Override
-    public void onTestFailure(ITestResult result) {
+    public void onTestFailure(ITestResult result)
+    {
         Object instance = result.getInstance();
         try {
             var field = instance.getClass().getSuperclass().getDeclaredField("driver");

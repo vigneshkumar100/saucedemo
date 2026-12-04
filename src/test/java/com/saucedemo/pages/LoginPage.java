@@ -6,7 +6,8 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 
-public class LoginPage {
+public class LoginPage
+{
     private final WebDriver driver;
     private final WebDriverWait wait;
     private final By username = By.id("user-name");
@@ -14,11 +15,13 @@ public class LoginPage {
     private final By loginButton = By.id("login-button");
     private final By error = By.cssSelector("[data-test='error']");
 
-    public LoginPage(WebDriver driver) {
+    public LoginPage(WebDriver driver)
+    {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
-    public LoginPage loginAs(String user, String pass) {
+    public LoginPage loginAs(String user, String pass)
+    {
         wait.until(ExpectedConditions.visibilityOfElementLocated(username)).clear();
         driver.findElement(username).sendKeys(user);
         driver.findElement(password).clear();
@@ -26,5 +29,8 @@ public class LoginPage {
         driver.findElement(loginButton).click();
         return this;
     }
-    public String errorMessage() { return wait.until(ExpectedConditions.visibilityOfElementLocated(error)).getText(); }
+    public String errorMessage()
+    {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(error)).getText();
+    }
 }

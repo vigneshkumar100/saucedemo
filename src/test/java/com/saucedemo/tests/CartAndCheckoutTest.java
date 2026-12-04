@@ -13,13 +13,15 @@ public class CartAndCheckoutTest extends BaseTest
     private static final String PASSWORD = System.getProperty("password", "secret_sauce");
     private InventoryPage login()
     {
-        new LoginPage(driver).loginAs(System.getProperty("username", "standard_user"), PASSWORD);
-        return new InventoryPage(driver);
+        LoginPage login = new LoginPage(driver);
+        login.loginAs("standard_user", PASSWORD);
+
+        InventoryPage inventoryPage = new InventoryPage(driver);
+        return inventoryPage;
     }
 
     @Test(description = "Product can be added and removed from cart")
-    @Description("Checks cart badge and product membership through add/remove operations")
-    public void addAndRemoveProduct()
+     public void addAndRemoveProduct()
     {
         InventoryPage inventory = login();
         inventory.addProduct("Sauce Labs Backpack");

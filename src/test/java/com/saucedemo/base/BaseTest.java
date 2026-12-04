@@ -14,6 +14,9 @@ public abstract class BaseTest {
     protected WebDriver driver;
     protected final String baseUrl = System.getProperty("baseUrl", "https://www.saucedemo.com/");
 
+    public WebDriver getDriver() {
+        return driver;
+    }
     @BeforeMethod
     public void setDriver() {
         ChromeOptions options = new ChromeOptions();
@@ -41,4 +44,5 @@ public abstract class BaseTest {
     {
         driver.quit();
     }
+
 }

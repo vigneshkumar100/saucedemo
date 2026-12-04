@@ -1,11 +1,9 @@
 # Sauce Demo – End-to-end automation assessment
 
-A risk-based UI automation sample for [Swag Labs / Sauce Demo](https://www.saucedemo.com/) using Java 17, Selenium 4, TestNG, Maven and Allure. The framework uses Page Object Model and Selenium Manager (no manually downloaded ChromeDriver).
-
 ## Prerequisites
 
-- Java JDK 17+
-- Maven 3.8+
+- Java JDK 11+
+- Maven 3.6.3
 - Google Chrome (current stable)
 - Internet access on first run to resolve Maven dependencies and Selenium Manager's matching driver
 
@@ -21,19 +19,10 @@ Headless execution:
 mvn clean test -Dheadless=true
 ```
 
-Override URL / credentials if required:
+TestNG XML suite: 
+`run "testng.xml"`
+`check reports/ExtentReport.html`
 
-```bash
-mvn clean test -DbaseUrl=https://www.saucedemo.com/ -Dusername=standard_user -Dpassword=secret_sauce
-```
-
-TestNG XML suite: `testng.xml`. Surefire XML/text results are written under `target/surefire-reports/`; Allure raw results are written under `target/allure-results/`.
-
-Generate and view the Allure report (requires the free Allure command-line tool installed locally):
-
-```bash
-allure serve target/allure-results
-```
 
 Do not commit `target/` or generated browser artifacts. The repository includes no credentials other than Sauce Demo's publicly documented demo credentials; pass overrides via system properties or CI secrets.
 
@@ -52,7 +41,7 @@ pom.xml                           # dependencies and build
 ## Design decisions
 
 - Page Object Model keeps selectors and page actions out of test intent.
-- Explicit waits are used for state transitions; implicit wait is disabled to avoid mixed-wait behaviour.
+- Explicit waits are used for state transitions; 
 - Each test receives a fresh browser session, improving isolation and reducing order dependency.
 - Selenium Manager resolves the browser driver, reducing local setup and driver-version drift.
 - Tests assert business outcomes (access granted/denied, cart membership, sorted price, checkout validation, order confirmation and arithmetic), not only clicks.

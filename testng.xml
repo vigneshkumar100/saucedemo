@@ -1,8 +1,13 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Sauce Demo E2E Suite" verbose="1" parallel="false">
-  <listeners><listener class-name="com.saucedemo.listeners.FailureScreenshotListener"/></listeners>
-  <test name="Critical user journeys"><classes>
-    <class name="com.saucedemo.tests.AuthenticationTest"/>
-    <class name="com.saucedemo.tests.CartAndCheckoutTest"/>
-  </classes></test>
+    <listeners>
+        <listener class-name="com.saucedemo.listeners.FailureScreenshotListener"/>
+        <listener class-name="com.saucedemo.utils.ExtentReportListener"/>
+    </listeners>
+    <test name="Critical user journeys">
+        <classes>
+            <class name="com.saucedemo.tests.AuthenticationTest"/>
+            <class name="com.saucedemo.tests.CartAndCheckoutTest"/>
+        </classes>
+    </test>
 </suite>

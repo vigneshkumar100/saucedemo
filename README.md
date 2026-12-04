@@ -61,3 +61,8 @@ pom.xml                           # dependencies and build
 Automated first: authentication (including access denial), cart add/remove, price sorting, mandatory checkout validation, and successful checkout with amount reconciliation. These cover the highest-value user journey and common failure points with deterministic assertions. Less frequent or lower-return cases are documented but left manual to keep the suite focused and stable.
 
 See [`docs/test-approach.md`](docs/test-approach.md) and [`docs/test-scenarios.md`](docs/test-scenarios.md).
+
+## Scenarios and defects
+
+I have consolidated the scenarios and defects in docs/SauceLabs_Test Scenarios_DefectsList.xlsx
+
